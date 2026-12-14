@@ -1,0 +1,31 @@
+#ifndef ACCOUNTMANAGER_HPP
+#define ACCOUNTMANAGER_HPP
+#include <string>
+#include <vector>
+
+class UserStorage;
+
+class AccountManager{
+private:
+struct LoginInfo{
+    std::string id;
+    int privilege;
+    std::string selectedISBN;
+};
+UserStorage& storage;
+std::vector<LoginInfo> loginStack;
+public:
+AccountManager(UserStorage& storage);
+bool registerUser(const std::string& id, const std::string& pwd, const std::string& name);
+bool changepwd(const std::string& id, const std::string& currentpwd, const std::string& newpwd, bool hascur);
+bool adduser(const std::string& id, const std::string& pwd, const std::string& name, int privilege);
+bool deleteuser(const std::string& id);
+void quit();
+int getprivilege() const;
+std::string getID() const;
+bool isLogged() const;
+std::string getselectedISBN() const;
+void setselectedISBN(const std::string& ISBN);
+};
+
+#endif
