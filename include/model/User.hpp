@@ -3,9 +3,9 @@
 
 #include <string>
 struct User {
-    std::string id;
-    std::string password;
-    std::string name;
+    char id[31];
+    char password[31];
+    char name[31];
     int privilege;
 };
 

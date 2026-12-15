@@ -4,10 +4,10 @@
 #include <string>
 
 struct Book {
-    std::string ISBN;
-    std::string name;
-    std::string author;
-    std::string keyword;
+    char ISBN[21];
+    char name[61];
+    char author[61];
+    char keyword[61];
     long long price;
     int quantity;
 };

@@ -2,8 +2,7 @@
 #define ACCOUNTMANAGER_HPP
 #include <string>
 #include <vector>
-
-class UserStorage;
+#include "../Storage/UserStorage.hpp"
 
 class AccountManager{
 private:
@@ -13,9 +12,10 @@ struct LoginInfo{
     std::string selectedISBN;
 };
 UserStorage& storage;
-std::vector<LoginInfo> loginStack;
+std::vector<LoginInfo> login;
 public:
 AccountManager(UserStorage& storage);
+bool loginto(const std::string& id, const std::string& pwd, bool haspwd);
 bool registerUser(const std::string& id, const std::string& pwd, const std::string& name);
 bool changepwd(const std::string& id, const std::string& currentpwd, const std::string& newpwd, bool hascur);
 bool adduser(const std::string& id, const std::string& pwd, const std::string& name, int privilege);

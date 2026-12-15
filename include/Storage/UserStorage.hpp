@@ -2,14 +2,20 @@
 #define USERSTORAGE_HPP
 #include <string>
 #include "../model/User.hpp"
+#include "BLocklist.hpp"
 class UserStorage{
 private:
-std::string filename;
+BlockList<User> users;
+static std::string getkey(const User& user);
 public:
-UserStorage(const std::string& filename);
-bool finduser(const std::string& id, User& user) const;
-bool adduser(const User& user);
-bool modifyuser(const User& user);
-bool deleteuser(const std::string& id);
+UserStorage(const std::string& headfilename, const std::string& bodyfilename);
+bool find(const char* id, User& result) ;
+bool insert(const User& user);
+bool update(const char* oldid, const User& user);
+bool remove(const char* id);
+template<class Match, class Visit>
+void traverse(Match match, Visit visit){
+    users.traverse(match, visit);
+}
 };
 #endif

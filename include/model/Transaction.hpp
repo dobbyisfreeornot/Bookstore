@@ -1,14 +1,11 @@
 #ifndef TRANSACTION_HPP
 #define TRANSACTION_HPP
 
-enum Transactiontype {
-    in,
-    out
-};
 
-struct Tranaction {
-    Transactiontype type;
+struct Transaction {
+    long long id;
     long long amount;
+    int type;
 };
 
 #endif
