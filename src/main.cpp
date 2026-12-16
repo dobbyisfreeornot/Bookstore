@@ -9,7 +9,7 @@ int main(){
     Parser parser;
     std::string cmd;
     while (std::getline(std::cin, cmd) && bookstore.getrunning()){
-        if (cmd.find_first_not_of(' ') == std::string::npos){
+        if (cmd.find_first_not_of(" \t\r") == std::string::npos){
             continue;
         }
         auto statement = parser.parse(cmd);

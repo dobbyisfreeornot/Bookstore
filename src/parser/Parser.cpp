@@ -19,7 +19,7 @@ bool splitcommand(const std::string& command, std::vector<std::string>& args){
             inquote = !inquote;
             cur += c;
         }
-        else if (c == ' ' && !inquote){
+        else if ((c == ' ' || c == '\t' || c == '\r') && !inquote){
             if (!cur.empty()){
                 args.push_back(cur);
                 cur.clear();
