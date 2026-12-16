@@ -4,8 +4,6 @@
 #include <fstream>
 #include <string>
 #include <cstddef>
-#include <filesystem>
-
 constexpr std::size_t BLOCK_SIZE = 4096;
 
 template <class T>

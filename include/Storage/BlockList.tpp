@@ -1,3 +1,4 @@
+#include <fstream>
 template <class T> void BlockList<T>::initialize() {
   Fileheader header{};
   headfile.open(headfilename, std::ios::in | std::ios::out | std::ios::binary |
@@ -169,8 +170,11 @@ BlockList<T>::BlockList(const std::string &headfilename,
   this->headfilename = headfilename;
   this->bodyfilename = bodyfilename;
   this->getkey = getkey;
-  if (!std::filesystem::exists(headfilename)) {
-    initialize();
+  {
+    std::ifstream probe(headfilename, std::ios::binary);
+    if (!probe.good){
+        initialize();
+    }
   }
   headfile.open(headfilename, std::ios::in | std::ios::out | std::ios::binary);
   bodyfile.open(bodyfilename, std::ios::in | std::ios::out | std::ios::binary);

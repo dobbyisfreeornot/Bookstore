@@ -1,7 +1,7 @@
 #include "../../include/parser/Financeandlogstatement.hpp"
 #include "../../include/Bookstore.hpp"
 #include <iostream>
-
+#include <iostream>
 
 void ShowFinanceStatement::execute(Bookstore& bookstore, const std::string& cmd) const {
     long long income = 0;
