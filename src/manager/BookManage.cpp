@@ -136,7 +136,7 @@ bool BookManager::modify(const BookModify& info){
         return false;
     }
     if (info.hasISBN){
-        accountmanager.setselectedISBN(info.ISBN);
+        accountmanager.updateSelectedISBN(oldISBN,info.ISBN);
     }
     return true;
 }
