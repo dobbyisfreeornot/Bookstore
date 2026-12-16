@@ -13,13 +13,13 @@ int main(){
         while (bookstore.getrunning()){
             std::size_t cr = cmd.find('\r', pos);
             std::string line = cmd.substr(pos, cr == std::string::npos? std::string::npos : cr - pos);
-            if (cmd.find_first_not_of(' ') == std::string::npos){
-                auto statement = parser.parse(cmd);
+            if (cmd.find_first_not_of(' ') != std::string::npos){
+                auto statement = parser.parse(line);
                 if (statement == nullptr){
                     std::cout << "Invalid\n";
                 }
                 else{
-                    statement->execute(bookstore, cmd);
+                    statement->execute(bookstore, line);
                 }
             }
             if (cr == std::string::npos){
