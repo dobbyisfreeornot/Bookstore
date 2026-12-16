@@ -136,7 +136,7 @@ bool BookManager::modify(const BookModify& info){
         return false;
     }
     if (info.hasISBN){
-        accountmanager.updateSelectedISBN(oldISBN, info.ISBN);
+        accountmanager.setselectedISBN(info.ISBN);
     }
     return true;
 }
@@ -155,7 +155,7 @@ bool BookManager::import(int quantity){
     if (!storage.find(ISBN.c_str(), book)){
         return false;
     }
-    if (book.quantity > INT_MAX - quantity){
+    if (book.quantity > LLONG_MAX - quantity){
         return false;
     }
     book.quantity += quantity;

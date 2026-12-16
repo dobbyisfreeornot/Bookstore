@@ -9,7 +9,7 @@ struct Book {
     char author[61];
     char keyword[61];
     long long price;
-    int quantity;
+    long long quantity;
 };
 
 #endif
