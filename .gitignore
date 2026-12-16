@@ -11,3 +11,12 @@ Bonus.md
 testcases/
 *.exe
 build/
+/code
+bookbody
+bookhead
+financebody
+financehead
+logbody
+loghead
+userbody
+userhead
