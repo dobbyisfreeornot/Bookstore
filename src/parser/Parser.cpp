@@ -3,6 +3,7 @@
 #include "../../include/parser/Bookstatement.hpp"
 #include "../../include/parser/Financestatement.hpp"
 #include <cstddef>
+#include <set>
 #include <string>
 #include <climits>
 #include <vector>
@@ -164,6 +165,29 @@ bool getquoted(const std::string& arg, const std::string& pre, std::string& valu
 
 bool isISBN(const std::string& s){
     return isprintable(s, 20);
+}
+
+bool modifykeyword(const std::string &all){
+    std::set<std::string> keywords;
+    std::size_t start = 0;
+    while (start < all.size()){
+    std::size_t end = all.find('|', start);
+    std::string cur;
+    if (end == std::string::npos){
+        cur = all.substr(start);
+    }
+    else {
+        cur = all.substr(start, end - start);
+    }
+    if (!keywords.insert(cur).second){
+        return false;
+    }
+    if (end == std::string::npos){
+        break;
+    }
+    start = end + 1;
+  }
+  return true;
 }
 
 bool iskeyword(const std::string& s){
@@ -332,7 +356,7 @@ std::unique_ptr<Statement> Parser::parse(const std::string& command){
                 hasauthor = true;
             }
             else if (getquoted(args[1], "-keyword=", value)){
-                if (haskeyword || !isprintable(value, 60, false) || value.find('|') != std::string::npos) return nullptr;
+                if (haskeyword || !isprintable(value, 60, false) || value.find('|') != std::string::npos || !iskeyword(value) || !modifykeyword(value)) return nullptr;
                 statement->setkeyword(value);
                 haskeyword = true;
             }

@@ -12,6 +12,19 @@ enum class BookFilter {
     KEYWORD
 };
 
+struct BookModify {
+    bool hasISBN = false;
+    bool hasname = false;
+    bool hasauthor = false;
+    bool haskeyword = false;
+    bool hasprice = false;
+    std::string ISBN;
+    std::string name;
+    std::string author;
+    std::string keyword;
+    long long price = 0;
+};
+
 class ShowBookStatement : public Statement {
 private:
 BookFilter filter;
@@ -42,37 +55,28 @@ void execute(Bookstore& bookstore) const override;
 
 class ModifyStatement : public Statement {
 private:
-bool hasISBN = false;
-bool hasname = false;
-bool hasauthor = false;
-bool haskeyword = false;
-bool hasprice = false;
-std::string ISBN;
-std::string name;
-std::string author;
-std::string keyword;
-long long price = 0;
+BookModify info{};
 int quantity;
 public:
 void setISBN (const std::string& value){
-    ISBN = value;
-    hasISBN = true;
+    info.ISBN = value;
+    info.hasISBN = true;
 }
 void setname (const std::string& value){
-    name = value;
-    hasname = true;
+    info.name = value;
+    info.hasname = true;
 }
 void setauthor (const std::string& value){
-    author = value;
-    hasauthor = true;
+    info.author = value;
+    info.hasauthor = true;
 }
 void setkeyword (const std::string& value){
-    keyword = value;
-    haskeyword = true;
+    info.keyword = value;
+    info.haskeyword = true;
 }
 void setprice (long long value){
-    price = value;
-    hasprice = true;
+    info.price = value;
+    info.hasprice = true;
 }
 void execute(Bookstore& bookstore) const override;
 };
