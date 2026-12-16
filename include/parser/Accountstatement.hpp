@@ -12,12 +12,12 @@ bool haspassword;
 public:
 SuStatement(const std::string& id, const std::string& pwd = "", bool haspwd = false):
 id(id), password(pwd), haspassword(haspwd){}
-void execute(Bookstore& bookstore) const override;
+void execute(Bookstore& bookstore,const std::string& cmd) const override;
 };
 
 class LogoutStatement : public Statement {
 public:
-void execute(Bookstore& bookstore) const override;
+void execute(Bookstore& bookstore,const std::string& cmd) const override;
 };
 
 class RegisterStatement : public Statement {
@@ -28,7 +28,7 @@ std::string name;
 public:
 RegisterStatement(const std::string& id, const std::string& pwd, const std::string& name):
 id(id), password(pwd), name(name){}
-void execute(Bookstore& bookstore) const override;
+void execute(Bookstore& bookstore,const std::string& cmd) const override;
 };
 
 class PasswdStatement : public Statement {
@@ -40,7 +40,7 @@ bool hascur;
 public:
 PasswdStatement(const std::string& id, const std::string& curpwd = "", const std::string& newpwd = "", bool hascur = false):
 id(id), curpassword(curpwd), newpassword(newpwd), hascur(hascur){}
-void execute(Bookstore& bookstore) const override;
+void execute(Bookstore& bookstore,const std::string& cmd) const override;
 };
 
 class UseraddStatement : public Statement {
@@ -52,7 +52,7 @@ int privilege;
 public:
 UseraddStatement(const std::string& id, const std::string& pwd, const std::string& name, int level):
 id(id), password(pwd), name(name), privilege(level){}
-void execute(Bookstore& bookstore) const override;
+void execute(Bookstore& bookstore,const std::string& cmd) const override;
 };
 
 class DeleteStatement : public Statement {
@@ -61,12 +61,12 @@ std::string id;
 public:
 DeleteStatement(const std::string& id):
 id(id){}
-void execute(Bookstore& bookstore) const override;
+void execute(Bookstore& bookstore,const std::string& cmd) const override;
 };
 
 class QuitStatement : public Statement {
 public:
-void execute(Bookstore& bookstore) const override;
+void execute(Bookstore& bookstore,const std::string& cmd) const override;
 };
 
 #endif

@@ -32,7 +32,7 @@ std::string value;
 public:
 ShowBookStatement(BookFilter type = BookFilter::NONE, const std::string& val = ""):
 filter(type), value(val){}
-void execute(Bookstore& bookstore) const override;
+void execute(Bookstore& bookstore,const std::string& cmd) const override;
 };
 
 class BuyStatement : public Statement {
@@ -42,7 +42,7 @@ int quantity;
 public:
 BuyStatement(const std::string& id, int num):
 ISBN(id), quantity(num){}
-void execute(Bookstore& bookstore) const override;
+void execute(Bookstore& bookstore,const std::string& cmd) const override;
 };
 
 class SelectStatement : public Statement {
@@ -50,7 +50,7 @@ private:
 std::string ISBN;
 public:
 SelectStatement(const std::string& id): ISBN(id){};
-void execute(Bookstore& bookstore) const override;
+void execute(Bookstore& bookstore,const std::string& cmd) const override;
 };
 
 class ModifyStatement : public Statement {
@@ -78,7 +78,7 @@ void setprice (long long value){
     info.price = value;
     info.hasprice = true;
 }
-void execute(Bookstore& bookstore) const override;
+void execute(Bookstore& bookstore,const std::string& cmd) const override;
 };
 
 class ImportStatement : public Statement {
@@ -88,7 +88,7 @@ long long totalcost;
 public:
 ImportStatement(int num, long long cost):
 quantity(num), totalcost(cost){};
-void execute(Bookstore& bookstore) const override;
+void execute(Bookstore& bookstore,const std::string& cmd) const override;
 };
 
 #endif

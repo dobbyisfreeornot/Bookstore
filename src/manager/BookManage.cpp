@@ -121,7 +121,7 @@ bool BookManager::modify(const BookModify& info){
         std::strcpy(book.author, info.author.c_str());
     }
     if (info.haskeyword){
-        std::strcpy(book.author, info.author.c_str());
+        std::strcpy(book.keyword, info.author.c_str());
     }
     if (info.hasname){
         std::strcpy(book.name, info.name.c_str());
