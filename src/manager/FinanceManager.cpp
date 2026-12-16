@@ -25,7 +25,7 @@ bool FinanceManager::show(int count, bool hascount, long long& income, long long
     }
     if (hascount && count == 0){
         empty = true;
-        return false;
+        return true;
     }
     long long start = 0;
     if (hascount){
@@ -48,7 +48,7 @@ bool FinanceManager::show(int count, bool hascount, long long& income, long long
     return true;
 }
 bool FinanceManager::addincome(long long amount){
-    if (accountmanager.getprivilege() < 1 || amount <= 0){
+    if (accountmanager.getprivilege() < 1 || amount < 0){
         return false;
     }
     if (nextid == LLONG_MAX){

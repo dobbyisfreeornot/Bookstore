@@ -15,7 +15,7 @@ bool splitcommand(const std::string& command, std::vector<std::string>& args){
     bool inquote = false;
     for (char c : command){
         if (c == '"' && (cur.compare(0, 6, "-name=") == 0 ||
-        cur.compare(0, 6, "-author=") == 0 || cur.compare(0, 6, "-keyword=") == 0 )){
+        cur.compare(0, 8, "-author=") == 0 || cur.compare(0, 9, "-keyword=") == 0 )){
             inquote = !inquote;
             cur += c;
         }
@@ -79,7 +79,7 @@ bool isnotnegetive(const std::string& s){
 
 bool isMoney(const std::string& s){
     if (s.empty() || s.size() > 13) return false;
-    bool hasdot;
+    bool hasdot= false;
     int d = 0;
     for (char c : s){
         if (c >= '0' && c <= '9'){
@@ -131,7 +131,7 @@ bool parseMoney(const std::string& s, long long& result){
 bool isID(const std::string& s){
     if (s.empty() || s.size() > 30) return false;
     for (char c : s){
-        if (!((c > 'a' && c < 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_')){
+        if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '_')){
             return false;
         }
     }
@@ -247,7 +247,7 @@ std::unique_ptr<Statement> Parser::parse(const std::string& command){
     }
     if (cmd == "register"){
         if (n != 4) return nullptr;
-        if (!isID(args[1]) || !isID(args[2]) || isprintable(args[3], 30)){
+        if (!isID(args[1]) || !isID(args[2]) || !isprintable(args[3], 30)){
             return nullptr;
         }
         return std::make_unique<RegisterStatement>(args[1], args[2], args[3]);
@@ -262,11 +262,11 @@ std::unique_ptr<Statement> Parser::parse(const std::string& command){
         if (!isID(args[2]) || !isID(args[3])){
             return nullptr;
         }
-        return std::make_unique<PasswdStatement>(args[1], args[2], args[3]);
+        return std::make_unique<PasswdStatement>(args[1], args[2], args[3], true);
     }
     if (cmd == "useradd"){
         if (n != 5) return nullptr;
-        if (!isID(args[1]) || !isID(args[2]) || !isDigits(args[3]) || args[3].size() != 1 || isprintable(args[4], 30)){
+        if (!isID(args[1]) || !isID(args[2]) || !isDigits(args[3]) || args[3].size() != 1 || !isprintable(args[4], 30)){
             return nullptr;
         }
         int privilege = args[3][0] - '0';
@@ -337,26 +337,26 @@ std::unique_ptr<Statement> Parser::parse(const std::string& command){
         bool hasprice = false;
         for (int i = 1; i < n; ++i){
             std::string value;
-            if (args[1].compare(0, 6, "-ISBN=") == 0){
+            if (args[i].compare(0, 6, "-ISBN=") == 0){
                 if (hasISBN) return nullptr;
-                value = args[1].substr(6);
+                value = args[i].substr(6);
                 if (!isISBN(value)) return nullptr;
                 statement->setISBN(value);
                 hasISBN = true;
             }
-            else if (getquoted(args[1], "-name=", value)){
+            else if (getquoted(args[i], "-name=", value)){
                 if (hasname) return nullptr;
                 if (!isprintable(value, 60, false)) return nullptr;
                 statement->setname(value);
                 hasname = true;
             }
-            else if (getquoted(args[1], "-author=", value)){
+            else if (getquoted(args[i], "-author=", value)){
                 if (hasauthor || !isprintable(value, 60, false)) return nullptr;
                 statement->setauthor(value);
                 hasauthor = true;
             }
-            else if (getquoted(args[1], "-keyword=", value)){
-                if (haskeyword || !isprintable(value, 60, false) || value.find('|') != std::string::npos || !iskeyword(value) || !modifykeyword(value)) return nullptr;
+            else if (getquoted(args[i], "-keyword=", value)){
+                if (haskeyword || !isprintable(value, 60, false) || !iskeyword(value) || !modifykeyword(value)) return nullptr;
                 statement->setkeyword(value);
                 haskeyword = true;
             }
@@ -375,7 +375,7 @@ std::unique_ptr<Statement> Parser::parse(const std::string& command){
         return statement;
     }
     if (cmd == "import"){
-        if (n != 3 || ispositive(args[1])){
+        if (n != 3 || !ispositive(args[1])){
             return nullptr;
         }
         long long totalcost;

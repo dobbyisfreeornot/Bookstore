@@ -5,7 +5,17 @@
 #include <iostream>
 
 AccountManager::AccountManager(UserStorage& storage):
-storage(storage){}
+storage(storage){
+    User user{};
+    if (!storage.find("root", user)){
+        User root{};
+        std::strcpy(root.id, "root");
+        std::strcpy(root.password, "sjtu");
+        std::strcpy(root.name, "root");
+        root.privilege = 7;
+        storage.insert(root);
+    }
+}
 bool AccountManager::loginto(const std::string& id, const std::string& pwd, bool haspwd){
     User user;
     if (!storage.find(id.c_str(), user)){
@@ -47,12 +57,9 @@ bool AccountManager::changepwd(const std::string& id, const std::string& current
         if (user.password != currentpwd){
             return false;
         }
-        if (login.back().id != id){
-            return false;
-        }
     }
     else{
-        if (login.back().privilege <= user.privilege){
+        if (login.back().privilege != 7){
             return false;
         }
     }
@@ -96,15 +103,16 @@ bool AccountManager::deleteuser(const std::string& id){
     if (!storage.find(id.c_str(), user)){
         return false;
     }
-    if (user.privilege == 7){
-        return false;
-    }
     return storage.remove(id.c_str());
 }
-void AccountManager::quit(){
+bool AccountManager::quit(){
+    if (login.empty()){
+        return false;
+    }
     if (!login.empty()){
         login.pop_back();
     }
+    return true;
 }
 int AccountManager::getprivilege() const{
     if (login.empty()){
@@ -143,4 +151,12 @@ bool AccountManager::showemployee(){
         std::cout << user.id << '\t' << user.name << '\n';
     });
     return true;
+}
+
+void AccountManager::updateSelectedISBN(const std::string& oldISBN, const std::string& newISBN){
+    for (auto& account : login){
+        if (account.selectedISBN == oldISBN){
+            account.selectedISBN = newISBN;
+        }
+    }
 }

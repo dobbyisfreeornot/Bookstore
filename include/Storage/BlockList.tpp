@@ -61,7 +61,15 @@ template <class T> long long BlockList<T>::findblock(const std::string &key) {
   if (header.blockcnt == 0) {
     return -1;
   }
-  long long cur = header.firsthead;
+  Nodehead<T> last = readhead(header.lasthead);
+  if (getkey(last.max) < key){
+    return header.lasthead;
+  }
+  Nodehead<T> first = readhead(header.firsthead);
+  if (!(getkey(first.max) < key)){
+    return header.firsthead;
+  }
+  long long cur = first.next;
   while (cur != -1) {
     Nodehead<T> head = readhead(cur);
     if (!(getkey(head.max) < key)) {

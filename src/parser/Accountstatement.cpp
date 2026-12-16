@@ -53,7 +53,10 @@ void DeleteStatement::execute(Bookstore& bookstore,const std::string& cmd) const
 }
 
 void QuitStatement::execute(Bookstore& bookstore,const std::string& cmd) const {
-    bookstore.accountmanager.quit();
+    while (bookstore.accountmanager.quit()){
+      continue;
+    }
+    bookstore.getrunning() = false;
 }
 
 

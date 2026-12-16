@@ -22,16 +22,16 @@ set(SOURCES
     src/parser/Parser.cpp
 
     # Manager
-    src/manager/AccountManager.cpp
+    src/manager/Accountmanager.cpp
     src/manager/BookManage.cpp
     src/manager/FinanceManager.cpp
     src/manager/LogManager.cpp
 
     # Storage
-    src/Storage/UserStorage.cpp
-    src/Storage/BookStorage.cpp
-    src/Storage/FinanceStorage.cpp
-    src/Storage/LogStorage.cpp
+    src/storage/UserStorage.cpp
+    src/storage/BookStorage.cpp
+    src/storage/FinanceStorage.cpp
+    src/storage/LogStorage.cpp
 )
 
 # 创建可执行文件

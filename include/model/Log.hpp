@@ -5,6 +5,6 @@ struct Log{
   long long id;
   char userid[31];
   int privilege;
-  char cmd[256];
+  char cmd[512];
 };
 #endif

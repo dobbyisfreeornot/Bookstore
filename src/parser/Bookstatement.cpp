@@ -9,6 +9,9 @@ void ShowBookStatement::execute(Bookstore& bookstore,const std::string& cmd) con
         std::cout << "Invalid\n";
         return;
     }
+    if (result.empty()){
+        std::cout << '\n';
+    }
     for (const auto& book : result){
         std::cout << book.ISBN << '\t' << book.name << '\t' << book.author <<
         '\t' << book.keyword << '\t' << std::fixed << std::setprecision(2) <<

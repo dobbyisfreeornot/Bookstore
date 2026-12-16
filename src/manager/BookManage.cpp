@@ -115,6 +115,9 @@ bool BookManager::modify(const BookModify& info){
         return false;
     }
     if (info.hasISBN){
+        if (info.ISBN == oldISBN){
+            return false;
+        }
         std::strcpy(book.ISBN, info.ISBN.c_str());
     }
     if (info.hasauthor){
@@ -133,7 +136,7 @@ bool BookManager::modify(const BookModify& info){
         return false;
     }
     if (info.hasISBN){
-        accountmanager.setselectedISBN(info.ISBN);
+        accountmanager.updateSelectedISBN(oldISBN, info.ISBN);
     }
     return true;
 }

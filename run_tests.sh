@@ -49,6 +49,11 @@ for group_dir in "$CASE_DIR"/*/; do
     group_total=0
     group_passed=0
 
+        # 创建一个临时文件夹。
+        # mktemp -d 会创建一个随机名称的文件夹。
+        # 每个测试点都使用独立的文件夹。
+        # 这样不同测试点之间不会共用程序运行时产生的数据文件。
+        workdir=$(mktemp -d)
 
     # 遍历当前测试组中的所有 .in 文件。
     # 例如 BasicTestCase-1/1.in、BasicTestCase-1/2.in。
@@ -73,13 +78,6 @@ for group_dir in "$CASE_DIR"/*/; do
         # /Bookstore/testcases/BasicTestCase-1/1.in
         # 得到 1。
         name=$(basename "$input" .in)
-
-
-        # 创建一个临时文件夹。
-        # mktemp -d 会创建一个随机名称的文件夹。
-        # 每个测试点都使用独立的文件夹。
-        # 这样不同测试点之间不会共用程序运行时产生的数据文件。
-        workdir=$(mktemp -d)
 
 
         # 进入临时文件夹，然后运行 Bookstore。
@@ -123,10 +121,6 @@ for group_dir in "$CASE_DIR"/*/; do
         fi
 
 
-        # 删除当前测试点使用的临时文件夹。
-        # -r 表示递归删除文件夹及其内部文件。
-        # -f 表示强制删除，不询问。
-        rm -rf "$workdir"
 
 
         # 当前测试组的测试点数量加一。
@@ -137,6 +131,11 @@ for group_dir in "$CASE_DIR"/*/; do
 
     # 当前测试组的所有 .in 文件遍历结束。
     done
+
+    # 删除当前测试点使用的临时文件夹。
+        # -r 表示递归删除文件夹及其内部文件。
+        # -f 表示强制删除，不询问。
+        rm -rf "$workdir"
 
 
     # 输出当前测试组的通过情况。

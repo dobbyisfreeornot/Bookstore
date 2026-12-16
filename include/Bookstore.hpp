@@ -10,6 +10,7 @@
 
 class Bookstore{
 private:
+bool running = true;
 UserStorage userstorage;
 BookStorage bookstorage;
 FinanceStorage financestorage;
@@ -20,6 +21,9 @@ BookManager bookmanager;
 FinanceManager financemanager;
 LogManager logmanager;
 Bookstore();
+bool& getrunning(){
+    return running;
+}
 };
 
 #endif

@@ -32,8 +32,8 @@ bool LogManager::addlog(const std::string& cmd){
     Log record{};
     record.id = nextid;
     record.privilege = accountmanager.getprivilege();
-    std::strcpy(record.userid, userid.c_str());
-    std::strcpy(record.cmd, cmd.c_str());
+    std::strncpy(record.userid, userid.c_str(),sizeof(record.userid) - 1);
+    std::strncpy(record.cmd, cmd.c_str(), sizeof(record.cmd) - 1);
     if (!storage.insert(record)){
         return false;
     }

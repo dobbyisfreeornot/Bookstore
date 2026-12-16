@@ -12,16 +12,20 @@ void ShowFinanceStatement::execute(Bookstore& bookstore, const std::string& cmd)
         return;
     }
     if (empty){
+        std::cout << '\n';
         return;
     }
     std::cout << "+ " << std::fixed << std::setprecision(2) <<
-        static_cast<double>(income) << " - " << std::fixed << std::setprecision(2) <<
-        static_cast<double>(expense) << '\n';
+        static_cast<double>(income) / 100 << " - " << std::fixed << std::setprecision(2) <<
+        static_cast<double>(expense) / 100 << '\n';
     bookstore.logmanager.addlog(cmd);
 }
 
 void LogStatement::execute(Bookstore& bookstore, const std::string& cmd) const {
-    bookstore.logmanager.showlogs();
+    if (!bookstore.logmanager.showlogs()){
+        std::cout << "Invalid\n";
+        return;
+    }
     bookstore.logmanager.addlog(cmd);
 }
 void ReportFinanceStatement::execute(Bookstore& bookstore, const std::string& cmd) const {
