@@ -35,4 +35,4 @@ set(SOURCES
 )
 
 # 创建可执行文件
-add_executable(Bookstore ${SOURCES})
+add_executable(code ${SOURCES})
