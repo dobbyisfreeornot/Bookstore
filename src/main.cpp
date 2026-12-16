@@ -9,15 +9,24 @@ int main(){
     Parser parser;
     std::string cmd;
     while (std::getline(std::cin, cmd) && bookstore.getrunning()){
-        if (cmd.find_first_not_of(' ') == std::string::npos){
-            continue;
+        std::size_t pos = 0;
+        while (bookstore.getrunning()){
+            std::size_t cr = cmd.find('\r', pos);
+            std::string line = cmd.substr(pos, cr == std::string::npos? std::string::npos : cr - pos);
+            if (cmd.find_first_not_of(' ') == std::string::npos){
+                auto statement = parser.parse(cmd);
+                if (statement == nullptr){
+                    std::cout << "Invalid\n";
+                }
+                else{
+                    statement->execute(bookstore, cmd);
+                }
+            }
+            if (cr == std::string::npos){
+                break;
+            }
+            pos = cr + 1;
         }
-        auto statement = parser.parse(cmd);
-        if (statement == nullptr){
-            std::cout << "Invalid\n";
-            continue;
-        }
-        statement->execute(bookstore, cmd);
     }
     return 0;
 }
