@@ -14,8 +14,7 @@ void ShowBookStatement::execute(Bookstore& bookstore,const std::string& cmd) con
     }
     for (const auto& book : result){
         std::cout << book.ISBN << '\t' << book.name << '\t' << book.author <<
-        '\t' << book.keyword << '\t' << std::fixed << std::setprecision(2) <<
-        static_cast<double>(book.price) / 100 << '\t' << book.quantity << '\n';
+        '\t' << book.keyword << '\t' << book.price / 100 << '.' << std::setw(2) << std::setfill('0') << book.price % 100  << '\t' << book.quantity << '\n';
     }
     bookstore.logmanager.addlog(cmd);
 }
@@ -30,8 +29,7 @@ void BuyStatement::execute(Bookstore& bookstore,const std::string& cmd) const {
         std::cout << "Invalid\n";
         return;
     }
-    std::cout << std::fixed << std::setprecision(2) <<
-        static_cast<double>(total) / 100 <<  '\n';
+    std::cout << total / 100 << '.' << std::setw(2) << std::setfill('0') << total % 100  << '\n';
     bookstore.logmanager.addlog(cmd);
 }
 

@@ -52,9 +52,6 @@ bool FinanceManager::addincome(long long amount){
     if (accountmanager.getprivilege() < 1 || amount < 0){
         return false;
     }
-    if (amount == 0){
-        return true;
-    }
     if (nextid == LLONG_MAX){
         return false;
     }

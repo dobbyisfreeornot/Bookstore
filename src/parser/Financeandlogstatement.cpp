@@ -15,9 +15,8 @@ void ShowFinanceStatement::execute(Bookstore& bookstore, const std::string& cmd)
         std::cout << '\n';
         return;
     }
-    std::cout << "+ " << std::fixed << std::setprecision(2) <<
-        static_cast<double>(income) / 100 << " - " << std::fixed << std::setprecision(2) <<
-        static_cast<double>(expense) / 100 << '\n';
+    std::cout << "+ " << income / 100 << '.' << std::setw(2) << std::setfill('0') << income % 100 <<
+    " - " << expense / 100 << '.' << std::setw(2) << std::setfill('0') << expense % 100 << '\n';
     bookstore.logmanager.addlog(cmd);
 }
 
