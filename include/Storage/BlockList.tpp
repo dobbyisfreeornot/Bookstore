@@ -172,7 +172,7 @@ BlockList<T>::BlockList(const std::string &headfilename,
   this->getkey = getkey;
   {
     std::ifstream probe(headfilename, std::ios::binary);
-    if (!probe.good){
+    if (!probe.good()){
         initialize();
     }
   }
