@@ -2,6 +2,7 @@
 #include "../../include/Storage/UserStorage.hpp"
 #include "../../include/model/User.hpp"
 #include <cstring>
+#include <iostream>
 
 AccountManager::AccountManager(UserStorage& storage):
 storage(storage){}
@@ -130,4 +131,16 @@ void AccountManager::setselectedISBN(const std::string& ISBN){
     if (!login.empty()){
         login.back().selectedISBN = ISBN;
     }
+}
+
+bool AccountManager::showemployee(){
+    if (getprivilege() < 7){
+        return false;
+    }
+    storage.traverse([](const User& user){
+        return user.privilege == 3;
+    }, [](const User& user){
+        std::cout << user.id << '\t' << user.name << '\n';
+    });
+    return true;
 }

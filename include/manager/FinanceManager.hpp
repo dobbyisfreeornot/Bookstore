@@ -15,6 +15,7 @@ FinanceManager(FinanceStorage& storage, AccountManager& accountmanager);
 bool show(int count, bool hascount, long long& income, long long& expense, bool& empty);
 bool addincome(long long amount);
 bool addexpense(long long amount);
+bool report();
 };
 
 #endif

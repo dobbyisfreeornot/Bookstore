@@ -3,7 +3,7 @@
 #include <climits>
 #include <cstring>
 
-bool haskeyword(const std::string keywords, const std::string& target){
+bool BookManager::haskeyword(const char* keywords, const std::string& target){
   std::string all = keywords;
   std::size_t start = 0;
   while (start < all.size()){
@@ -121,7 +121,7 @@ bool BookManager::modify(const BookModify& info){
         std::strcpy(book.author, info.author.c_str());
     }
     if (info.haskeyword){
-        std::strcpy(book.keyword, info.author.c_str());
+        std::strcpy(book.keyword, info.keyword.c_str());
     }
     if (info.hasname){
         std::strcpy(book.name, info.name.c_str());

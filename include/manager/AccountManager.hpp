@@ -26,6 +26,7 @@ std::string getID() const;
 bool isLogged() const;
 std::string getselectedISBN() const;
 void setselectedISBN(const std::string& ISBN);
+bool showemployee();
 };
 
 #endif

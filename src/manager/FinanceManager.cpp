@@ -1,5 +1,6 @@
 #include "../../include/manager/FinanceManager.hpp"
 #include <climits>
+#include <iostream>
 
 FinanceManager::FinanceManager(FinanceStorage& storage, AccountManager& accountmanager):
 storage(storage), accountmanager(accountmanager){
@@ -47,7 +48,7 @@ bool FinanceManager::show(int count, bool hascount, long long& income, long long
     return true;
 }
 bool FinanceManager::addincome(long long amount){
-    if (accountmanager.getprivilege() < 7 || amount <= 0){
+    if (accountmanager.getprivilege() < 1 || amount <= 0){
         return false;
     }
     if (nextid == LLONG_MAX){
@@ -64,7 +65,7 @@ bool FinanceManager::addincome(long long amount){
     return true;
 }
 bool FinanceManager::addexpense(long long amount){
-    if (accountmanager.getprivilege() < 7 || amount <= 0){
+    if (accountmanager.getprivilege() < 3 || amount <= 0){
         return false;
     }
      if (nextid == LLONG_MAX){
@@ -78,5 +79,24 @@ bool FinanceManager::addexpense(long long amount){
         return false;
     }
     ++nextid;
+    return true;
+}
+bool FinanceManager::report(){
+    if (accountmanager.getprivilege() < 7){
+        return false;
+    }
+    storage.traverse([](const Transaction&){
+        return true;
+    }, [](const Transaction& record){
+        std::cout << record.id << '\t';
+        if (record.type == INCOME){
+            std::cout << "+";
+        }
+        else {
+            std::cout << "-";
+        }
+        std::cout << std::fixed << std::setprecision(2) <<
+        static_cast<double>(record.amount) / 100 << '\n';
+    });
     return true;
 }
