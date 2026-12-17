@@ -14,7 +14,8 @@ bool splitcommand(const std::string& command, std::vector<std::string>& args){
     std::string cur;
     bool inquote = false;
     for (char c : command){
-        if (c == '"' && (cur.compare(0, 6, "-name=") == 0 ||
+        if (c == '"' && !args.empty() && (args[0] == "show" || args[0] == "modify") &&
+         (cur.compare(0, 6, "-name=") == 0 ||
         cur.compare(0, 8, "-author=") == 0 || cur.compare(0, 9, "-keyword=") == 0 )){
             inquote = !inquote;
             cur += c;
