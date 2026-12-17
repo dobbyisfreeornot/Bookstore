@@ -144,7 +144,7 @@ bool isprintable(const std::string& s, std::size_t max, bool allowquote = true){
         return false;
     }
     for (unsigned char c : s){
-        if (c < 32 || c > 126) return false;
+        if (c <= 32 || c > 126) return false;
         if (!allowquote && c == '"'){
             return false;
         }
