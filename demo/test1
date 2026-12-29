@@ -1,0 +1,20 @@
+su root sjtu
+useradd w1 w1pass 3 Alice
+useradd w2 w2pass 3 Bob
+logout
+register c1 c1pass Carol
+su w1 w1pass
+select 978000000001
+modify -name="C++Primer" -author="Lippman" -keyword="c++|programming" -price=128
+import 20 2000
+select 978000000002
+modify -name="EffectiveC++" -author="Meyers" -keyword="c++" -price=65.5
+import 10 500
+su root sjtu
+buy 978000000001 2
+buy 978000000002 1
+show finance
+report finance
+report employee
+log
+exit

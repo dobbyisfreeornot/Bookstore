@@ -3,6 +3,8 @@
 #include "../Storage/LogStorage.hpp"
 #include "AccountManager.hpp"
 #include <string>
+#include <utility>
+#include <vector>
 
 class LogManager {
 private:
@@ -13,6 +15,7 @@ public:
 LogManager(LogStorage& storage, AccountManager& accountmanager);
 bool showlogs();
 bool addlog(const std::string& cmd);
+bool reportemployees(const std::vector<std::pair<std::string, std::string>>& employees);
 };
 
 #endif

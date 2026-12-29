@@ -3,6 +3,16 @@
 #include <iostream>
 #include <iomanip>
 
+namespace {
+void printmoney(long long cents){
+    if (cents < 0){
+        std::cout << '-';
+        cents = -cents;
+    }
+    std::cout << cents / 100 << '.' << std::setw(2) << std::setfill('0') << cents % 100;
+}
+}
+
 FinanceManager::FinanceManager(FinanceStorage& storage, AccountManager& accountmanager):
 storage(storage), accountmanager(accountmanager){
     storage.traverse([](const Transaction&){
@@ -86,18 +96,35 @@ bool FinanceManager::report(){
     if (accountmanager.getprivilege() < 7){
         return false;
     }
+    long long income = 0;
+    long long expense = 0;
+    long long count = 0;
+    std::cout << "================ 财务报表 ================\n";
+    std::cout << "笔数\t类型\t金额\n";
     storage.traverse([](const Transaction&){
         return true;
-    }, [](const Transaction& record){
+    }, [&](const Transaction& record){
+        ++count;
         std::cout << record.id << '\t';
         if (record.type == INCOME){
-            std::cout << "+";
+            income += record.amount;
+            std::cout << "收入\t";
         }
         else {
-            std::cout << "-";
+            expense += record.amount;
+            std::cout << "支出\t-";
         }
-        std::cout << std::fixed << std::setprecision(2) <<
-        static_cast<double>(record.amount) / 100 << '\n';
+        printmoney(record.amount);
+        std::cout << '\n';
     });
+    std::cout << "------------------------------------------\n";
+    std::cout << "交易总数: " << count << '\n';
+    std::cout << "总收入: ";
+    printmoney(income);
+    std::cout << "    总支出: ";
+    printmoney(expense);
+    std::cout << "    净额: ";
+    printmoney(income - expense);
+    std::cout << "\n==========================================\n";
     return true;
 }

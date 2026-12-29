@@ -141,14 +141,15 @@ void AccountManager::setselectedISBN(const std::string& ISBN){
     }
 }
 
-bool AccountManager::showemployee(){
+bool AccountManager::showemployee(std::vector<std::pair<std::string, std::string>>& employees){
     if (getprivilege() < 7){
         return false;
     }
+    employees.clear();
     storage.traverse([](const User& user){
         return user.privilege == 3;
-    }, [](const User& user){
-        std::cout << user.id << '\t' << user.name << '\n';
+    }, [&](const User& user){
+        employees.emplace_back(user.id, user.name);
     });
     return true;
 }

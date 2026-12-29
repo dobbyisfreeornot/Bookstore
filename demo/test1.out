@@ -1,0 +1,59 @@
+256.00
+65.50
++ 321.50 - 2500.00
+================ 财务报表 ================
+笔数	类型	金额
+1	支出	-2000.00
+2	支出	-500.00
+3	收入	256.00
+4	收入	65.50
+------------------------------------------
+交易总数: 4
+总收入: 321.50    总支出: 2500.00    净额: -2178.50
+==========================================
+================== 员工工作情况表 ==================
+工号	姓名	操作次数
+w1	Alice	7
+w2	Bob	0
+----------------------------------------------------
+操作明细:
+  [w1] Alice
+    #5  su w1 w1pass
+    #6  select 978000000001
+    #7  modify -name="C++Primer" -author="Lippman" -keyword="c++|programming" -price=128
+    #8  import 20 2000
+    #9  select 978000000002
+    #10  modify -name="EffectiveC++" -author="Meyers" -keyword="c++" -price=65.5
+    #11  import 10 500
+  [w2] Bob
+    (无操作记录)
+====================================================
+========== 系统操作日志 ==========
+编号	用户	权限	操作
+1	root	7	su root sjtu
+2	root	7	useradd w1 w1pass 3 Alice
+3	root	7	useradd w2 w2pass 3 Bob
+4	root	7	logout
+5	w1	3	su w1 w1pass
+6	w1	3	select 978000000001
+7	w1	3	modify -name="C++Primer" -author="Lippman" -keyword="c++|programming" -price=128
+8	w1	3	import 20 2000
+9	w1	3	select 978000000002
+10	w1	3	modify -name="EffectiveC++" -author="Meyers" -keyword="c++" -price=65.5
+11	w1	3	import 10 500
+12	root	7	su root sjtu
+13	root	7	buy 978000000001 2
+14	root	7	buy 978000000002 1
+15	root	7	show finance
+16	root	7	report finance
+17	root	7	report employee
+================ 财务报表 ================
+笔数	类型	金额
+1	支出	-2000.00
+2	支出	-500.00
+3	收入	256.00
+4	收入	65.50
+------------------------------------------
+交易总数: 4
+总收入: 321.50    总支出: 2500.00    净额: -2178.50
+==========================================

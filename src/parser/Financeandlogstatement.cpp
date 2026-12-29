@@ -2,6 +2,8 @@
 #include "../../include/Bookstore.hpp"
 #include <iostream>
 #include <iomanip>
+#include <utility>
+#include <vector>
 
 void ShowFinanceStatement::execute(Bookstore& bookstore, const std::string& cmd) const {
     long long income = 0;
@@ -25,6 +27,10 @@ void LogStatement::execute(Bookstore& bookstore, const std::string& cmd) const {
         std::cout << "Invalid\n";
         return;
     }
+    if (!bookstore.financemanager.report()){
+        std::cout << "Invalid\n";
+        return;
+    }
     bookstore.logmanager.addlog(cmd);
 }
 void ReportFinanceStatement::execute(Bookstore& bookstore, const std::string& cmd) const {
@@ -35,9 +41,16 @@ void ReportFinanceStatement::execute(Bookstore& bookstore, const std::string& cm
     bookstore.logmanager.addlog(cmd);
 }
 void ReportEmployeeStatement::execute(Bookstore& bookstore, const std::string& cmd) const {
-    if (!bookstore.accountmanager.showemployee()){
+    std::vector<std::pair<std::string, std::string>> employees;
+    if (!bookstore.accountmanager.showemployee(employees)){
         std::cout << "Invalid\n";
+        return;
     }
+    if (!bookstore.logmanager.reportemployees(employees)){
+        std::cout << "Invalid\n";
+        return;
+    }
+    bookstore.logmanager.addlog(cmd);
 }
 
 
